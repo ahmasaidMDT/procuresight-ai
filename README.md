@@ -29,3 +29,20 @@ The app should show an error and clear the previous results.
 
 If the form loads but scoring fails, check
 <http://127.0.0.1:8000/health>. A running backend returns `{"status":"ok"}`.
+## Run with Docker
+
+Start Docker Desktop. From the project root, build the image:
+
+```powershell
+docker build -t procuresight-ai .
+```
+
+Then start the app:
+
+```powershell
+docker run --rm -p 127.0.0.1:8080:8000 procuresight-ai
+```
+
+Open <http://localhost:8080/> and click **Analyze order** with the prefilled example.
+Expected results: compliance **0.0868** (not flagged) and anomaly **0.5723**
+(flagged for review). Press **Ctrl+C** in the terminal to stop the app.
