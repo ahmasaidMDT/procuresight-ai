@@ -197,3 +197,47 @@
 @media(max-width:1100px){.ps-about-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ps-workflow-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ps-workflow-step:not(:last-child)::after{display:none}}
 @media(max-width:900px){.ps-cockpit{grid-template-columns:1fr}.ps-about-hero{grid-template-columns:1fr}.ps-about-proof{border-left:0;border-top:1px solid #e2bec0;padding:1rem 0 0}}
 @media(max-width:650px){.ps-brand-artwork{width:min(100%,225px)}.ps-header{gap:.5rem;flex-wrap:wrap}.ps-etisalat-logo{width:95px}.ps-enterprise{margin-left:auto}.ps-about-grid,.ps-workflow-grid{grid-template-columns:1fr}.ps-nav button{padding:.7rem .6rem}.ps-donut{width:170px}}
+
+/* Integrated brand and executive decision workflow. */
+.ps-header{padding:0;overflow:hidden;background:white;color:var(--navy);border:1px solid var(--line);border-top:4px solid var(--accent);min-height:100px;gap:0}
+.ps button.ps-brand-home{align-self:stretch;display:flex;align-items:center;justify-content:flex-start;padding:.85rem clamp(.85rem,2vw,1.65rem);background:white;color:var(--navy);border:0;border-radius:0;flex:1;min-width:0}
+.ps button.ps-brand-home:hover:not(:disabled){filter:none;background:#fafafa}
+.ps button.ps-brand-home:focus-visible{outline-offset:-4px}
+.ps-brand-artwork{width:clamp(240px,25vw,360px);height:auto;aspect-ratio:984/272;object-fit:contain;padding:0;border-radius:0;background:transparent;max-width:100%}
+.ps-enterprise{align-self:stretch;justify-content:center;padding:1rem clamp(1rem,2vw,1.8rem);background:linear-gradient(115deg,#C8101B,#DA121A);color:#fff;min-width:190px}
+.ps-etisalat-logo{width:clamp(110px,12vw,155px);height:auto;color:#fff}
+.ps-empty-result p strong{display:inline;font-size:inherit;font-weight:700}
+.ps-assessment>strong.ps-pattern-review,.ps-assessment>strong.ps-pattern-clear{font-size:clamp(1.3rem,2vw,2rem);line-height:1.2;margin:.6rem 0}
+.ps-assessment>strong.ps-pattern-review{color:#A11320}
+.ps-assessment>strong.ps-pattern-clear{color:var(--green)}
+.ps-score-detail{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem 1rem}
+.ps-score-detail small{font-size:.76rem!important}
+.ps-score-detail b{color:var(--navy);font-weight:750}
+.ps-exec-flow{max-width:980px;margin:1.4rem auto 1rem;display:grid;gap:.45rem}
+.ps-flow-node{border:1px solid var(--line);border-radius:11px;background:white;padding:1rem;min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.3rem}
+.ps-flow-node>svg{width:23px;height:23px;color:var(--navy)}
+.ps-flow-node h3{font-size:1rem;margin:.2rem 0 0}
+.ps-flow-node p{font-size:.82rem;line-height:1.4;margin:0}
+.ps-flow-pain{border-color:var(--accent);background:#fffafa}
+.ps-flow-pain>svg{color:var(--accent)}
+.ps-flow-arrow{font-size:1.2rem;color:var(--navy);text-align:center;line-height:1.25}
+.ps-flow-ai{background:var(--navy);color:white;border-radius:12px;padding:1rem}
+.ps-flow-ai>h3{display:flex;align-items:center;justify-content:center;gap:.5rem;color:white;margin:0 0 .8rem;font-size:1.1rem}
+.ps-flow-ai>h3 svg{width:22px;height:22px}
+.ps-flow-ai .ps-flow-node{color:var(--navy)}
+.ps-flow-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.ps-flow-clear{border-color:#c6e4d1;background:#fcfefc}
+.ps-flow-review{border-color:#efc1c5;background:#fffafa}
+.ps-monitoring-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0}
+.ps-monitoring-card{position:relative;border-top-color:var(--navy);padding:1.25rem}
+.ps-monitoring-card>.ps-planned{position:absolute;right:1rem;top:1rem}
+.ps-monitoring-card h2{font-size:1.08rem;margin:.4rem 0}
+.ps-monitoring-card p{font-size:.88rem;line-height:1.5;margin:.45rem 0 0}
+.ps-monitoring-flow{margin-top:1.2rem}
+.ps-monitoring-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.25rem;margin:1rem 0}
+.ps-monitoring-steps>div{position:relative;border:1px solid var(--line);background:#f7f9fb;border-radius:9px;padding:.85rem;min-width:0}
+.ps-monitoring-steps>div:not(:last-child)::after{content:'→';position:absolute;right:-1.1rem;top:42%;color:var(--navy);font-weight:800}
+.ps-monitoring-steps span{display:block;font-size:.72rem;color:var(--muted);font-weight:700}
+.ps-monitoring-steps strong{font-size:.88rem;margin-top:.35rem}
+@media(max-width:1000px){.ps-monitoring-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ps-monitoring-steps{grid-template-columns:repeat(3,minmax(0,1fr))}.ps-monitoring-steps>div::after{display:none}}
+@media(max-width:650px){.ps-header{flex-wrap:nowrap;min-height:76px}.ps button.ps-brand-home{padding:.65rem}.ps-brand-artwork{width:min(100%,240px)}.ps-enterprise{min-width:80px;padding:.6rem}.ps-etisalat-logo{width:78px}.ps-flow-split,.ps-monitoring-grid,.ps-monitoring-steps{grid-template-columns:1fr}.ps-flow-ai>h3{font-size:.95rem}.ps-monitoring-steps>div:not(:last-child)::after{display:none}}
