@@ -60,12 +60,18 @@ def predict(order: PurchaseOrder):
     anomaly_score = float(-anomaly.score_samples(anomaly_inputs)[0])
 
     return {
+        "order_metrics": {
+            "negotiated_order_value": float(negotiated_value),
+            "discount_percent": float(discount),
+        },
         "compliance": {
             "risk_score": float(risk["Compliance_Risk_Score"]),
             "review_flag": bool(risk["Review_Flag"]),
+            "review_threshold": float(compliance.threshold),
         },
         "anomaly": {
             "score": anomaly_score,
             "review_flag": anomaly_score >= anomaly_settings["threshold"],
+            "review_threshold": float(anomaly_settings["threshold"]),
         },
     }
