@@ -233,10 +233,10 @@ function OrderScreener() {
 }
 
 const aboutCards = [
-  ['01', 'Pain Point', 'Manual procurement reviews require teams to sift through purchase orders, check details and identify potential issues.', 'pain'],
-  ['02', 'Our Solution', 'AI-assisted screening identifies potential non-compliance and unusual purchasing patterns, supported by historical intelligence.', 'solution'],
-  ['03', 'Business Value', 'Help teams prioritize investigations, improve visibility and support consistent, targeted review.', 'value'],
-  ['04', 'Future Potential', 'Build on batch screening and session review with native Excel, live ERP integration, secure review history and ongoing model evaluation.', 'future'],
+  ['01', 'Pain Point', 'Manual checks across many purchase orders make it difficult to prioritize potential issues and understand their financial significance.', 'pain'],
+  ['02', 'Our Solution', 'Combine historical compliance and cost insights with AI screening of individual orders or entire batches.', 'solution'],
+  ['03', 'Business Value', 'Prioritize investigations, quantify the order value requiring attention and share actionable review reports.', 'value'],
+  ['04', 'Future Potential', 'Expand supplier intelligence, compare purchasing scenarios and connect verified outcomes to a secure, growing historical dataset.', 'future'],
 ]
 function AboutIcon({kind}) {
   const paths = {pain:'M5 3h14v18H5zM8 8h8M8 12h8M8 16h5',solution:'M12 2v4m0 12v4M2 12h4m12 0h4M7 7h10v10H7zM10 10h4v4h-4z',value:'M4 19V5m0 14h16M8 15l4-4 3 2 5-7m-5 0h5v5',future:'M4 18l5-5 4 3 7-9m-5 0h5v5',upload:'M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5',erp:'M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01',queue:'M4 5h16M4 12h16M4 19h16M8 3v4m5 3v4m3 3v4',history:'M4 12a8 8 0 1 0 2-5M4 4v5h5m3-2v5l4 2',document:'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7',predict:'M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6zM12 8v5m0 3h.01',detect:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8',people:'M8 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6m8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6M2 20v-3a6 6 0 0 1 12 0v3m1-6a5 5 0 0 1 7 4v2'}
@@ -247,13 +247,22 @@ function About({onNavigate}) {
     <p className="ps-kicker">EXECUTIVE BRIEF · PROOF OF CONCEPT</p>
     <h1>About ProcureSight-AI</h1>
     <p className="ps-subtitle">From manual procurement checks to intelligent risk-based review.</p>
-    <div className="ps-about-hero"><div><h2>Procurement Intelligence</h2><p>Historical insights and AI-assisted order screening in one platform, designed to support informed human decisions.</p><button type="button" onClick={()=>onNavigate('screener')}>Explore AI Risk Screener</button></div><div className="ps-about-proof"><span>PROOF OF CONCEPT</span><strong>Analyze · Screen · Review</strong><p>A digital-transformation concept for procurement.</p></div></div>
+    <div className="ps-about-hero"><div><h2>Procurement Intelligence</h2><p>One platform for historical business intelligence, financial visibility, AI-assisted purchase order screening and prioritized operational review.</p><div className="ps-batch-actions"><button type="button" onClick={()=>onNavigate('overview')}>Explore historical intelligence</button><button type="button" onClick={()=>onNavigate('monitoring')}>Explore batch screening</button></div></div><div className="ps-about-proof"><span>PROOF OF CONCEPT</span><strong>Analyze · Predict · Detect · Review</strong><p>A digital-transformation concept for procurement.</p></div></div>
     <div className="ps-about-grid">{aboutCards.map(([n,title,body,kind])=><article key={n} className={'ps-card ps-about-card ps-about-'+kind}><div className="ps-about-icon"><AboutIcon kind={kind}/></div><h2>{title}</h2><p>{body}</p></article>)}</div>
+    <section className="ps-card ps-roadmap">
+      <h2>Two complementary intelligence capabilities</h2>
+      <p>Understand what has happened and assess which new orders may need attention.</p>
+      <div className="ps-flow-split">
+        <div className="ps-flow-node"><AboutIcon kind="value"/><h3>Historical Intelligence</h3><p>Recorded historical orders → compliance trends, financial KPIs and dynamic executive insights</p><small>Descriptive analytics · changes with filters, not live model predictions</small><button type="button" className="ps-secondary" onClick={()=>onNavigate('overview')}>Explore historical data</button></div>
+        <div className="ps-flow-node"><AboutIcon kind="solution"/><h3>Operational AI Intelligence</h3><p>New order inputs → AI compliance risk and anomaly detection → screening dashboard, review queue and Excel reports</p><small>Actual model inference · results change with submitted orders</small><button type="button" className="ps-secondary" onClick={()=>onNavigate('monitoring')}>Explore batch results</button></div>
+      </div>
+      <p className="ps-guidance-note">Historical and operational datasets remain separate in the current proof of concept. Verified outcomes may enrich historical intelligence in a future secure release.</p>
+    </section>
     <section className="ps-card ps-workflow">
       <h2>Executive Workflow</h2>
       <p>Where the procurement challenge begins and where ProcureSight-AI supports the process.</p>
       <div className="ps-exec-flow">
-        <div className="ps-flow-node"><AboutIcon kind="document"/><h3>New Purchase Order</h3><p>Supplier, category, quantity and pricing</p></div>
+        <div className="ps-flow-node"><AboutIcon kind="document"/><h3>New Purchase Orders</h3><p>Individual order entry or validated CSV batch (up to 500 orders)</p></div>
         <div className="ps-flow-arrow" aria-hidden="true">↓</div>
         <div className="ps-flow-node ps-flow-pain"><AboutIcon kind="pain"/><h3>Manual Procurement Checks</h3><p>Business pain point — review effort and issue detection</p></div>
         <div className="ps-flow-arrow" aria-hidden="true">↓</div>
@@ -261,10 +270,24 @@ function About({onNavigate}) {
         <div className="ps-flow-arrow" aria-hidden="true">↓</div>
         <div className="ps-flow-split"><div className="ps-flow-node ps-flow-clear"><Status flagged={false}>No AI flags</Status><p>Standard procurement checks</p></div><div className="ps-flow-node ps-flow-review"><Status flagged={true}>Review recommended</Status><p>Prioritized investigation</p></div></div>
         <div className="ps-flow-arrow" aria-hidden="true">↓</div>
-        <div className="ps-flow-node"><AboutIcon kind="people"/><h3>Procurement Team Decision</h3><p>Confirm compliance or investigate and resolve issues</p></div>
+        <div className="ps-flow-node"><AboutIcon kind="queue"/><h3>Review &amp; Monitoring</h3><p>Filter and prioritize flagged orders, inspect financial value and export Excel reports</p></div>
+        <div className="ps-flow-arrow" aria-hidden="true">↓</div>
+        <div className="ps-flow-node"><AboutIcon kind="people"/><h3>Procurement Team Decision</h3><p>Record demonstration review outcomes in the browser session</p></div>
+        <div className="ps-flow-arrow" aria-hidden="true">↓</div>
+        <div className="ps-flow-node" style={{borderStyle:'dashed'}}><span className="ps-planned">Future capability</span><AboutIcon kind="history"/><h3>Verified Outcomes &amp; Historical Feedback</h3><p>Secure storage, validated compliance outcomes and controlled model retraining — not yet connected</p></div>
       </div>
       <p className="ps-guidance-note">AI supports review prioritization; it does not automatically approve or reject orders.</p>
     </section>
-    <section className="ps-card ps-roadmap"><h2>Development roadmap</h2><div className="ps-about-grid ps-roadmap-grid"><article><Status flagged={false}>Available today</Status><h3>Historical intelligence</h3><p>Explore historical compliance, cost intelligence and automated executive insights by supplier, category and year.</p></article><article><Status flagged={false}>Available today</Status><h3>AI risk screening</h3><p>Screen a single order, with immediate risk indicators and session results.</p></article><article><Status flagged={false}>Available today · demo</Status><h3>Review &amp; monitoring</h3><p>Batch CSV screening and session reviews are available. Native Excel, ERP and persistent history are planned.</p></article></div><p className="ps-guidance-note">Proposed business benefits have not yet been measured in an operational pilot. Demonstration only; no official Etisalat deployment implied.</p></section>
+    <section className="ps-card ps-roadmap"><h2>Development roadmap</h2>
+      <div className="ps-about-grid ps-roadmap-grid">
+        <article><Status flagged={false}>Available · Phase 1</Status><h3>AI proof of concept</h3><p>Historical compliance dashboard, individual AI screening and two complementary risk indicators.</p></article>
+        <article><Status flagged={false}>Available · Phase 2</Status><h3>Operational intelligence</h3><p>CSV batch screening, 250 fictional demo orders, review filters, order-level assessments, session review outcomes and native Excel report export.</p></article>
+        <article><Status flagged={false}>Available · Phase 3</Status><h3>Cost &amp; executive intelligence</h3><p>Filter-aware negotiated order value, price reductions, non-compliant order value and automatic descriptive insights.</p></article>
+        <article><span className="ps-planned">Next patch · Phase 3</span><h3>Supplier 360° intelligence</h3><p>Supplier profiles, qualified delivery lead times and quality indicators, subject to data availability.</p></article>
+        <article><span className="ps-planned">Planned · Phase 4</span><h3>Intelligent decision support</h3><p>What-if comparisons, risk explanations, pricing comparisons and further model validation.</p></article>
+        <article><span className="ps-planned">Planned · Phase 5</span><h3>Enterprise expansion</h3><p>Native Excel upload, flexible column mapping, new supplier onboarding, ERP integration, secure data storage and verified historical feedback.</p></article>
+      </div>
+      <p className="ps-guidance-note">Proof of concept only. Use non-confidential demonstration data. Business benefits have not yet been measured in an operational pilot; no official Etisalat deployment is implied.</p>
+    </section>
   </main>
 }
