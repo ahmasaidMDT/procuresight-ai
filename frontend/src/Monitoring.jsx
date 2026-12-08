@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { suppliers, categories } from './Overview'
+import { downloadWorkbook } from './xlsx-export'
 
 const columns = ['PO_ID','Supplier','Item_Category','Quantity','Unit_Price','Negotiated_Price']
 const MAX_ORDERS = 500
@@ -157,7 +158,7 @@ export function Monitoring(){
   const pageCount=Math.max(1,Math.ceil(filtered.length/12))
   const currentPage=Math.min(page,pageCount-1)
   function exportRows(items,name){
-    download(name,[ [...columns,'Negotiated_Order_Value_AED','Discount_Percent','Compliance_Risk_Score_Percent','Compliance_Flag','Anomaly_Score','Anomaly_Flag','AI_Assessment','Session_Review_Outcome','Source'],...items.map(r=>[r.id,...columns.slice(1).map(k=>r.order[k]),r.prediction.order_metrics.negotiated_order_value,r.prediction.order_metrics.discount_percent,score(r).toFixed(4),r.prediction.compliance.review_flag?'Yes':'No',anomaly(r).toFixed(4),r.prediction.anomaly.review_flag?'Yes':'No',flagged(r)?'Review recommended':'No AI flags',decisions[r.id]||'Pending review',source])])
+    downloadWorkbook(name,[ [...columns,'Negotiated_Order_Value_AED','Discount_Percent','Compliance_Risk_Score_Percent','Compliance_Flag','Anomaly_Score','Anomaly_Flag','AI_Assessment','Session_Review_Outcome','Source'],...items.map(r=>[r.id,...columns.slice(1).map(k=>r.order[k]),r.prediction.order_metrics.negotiated_order_value,r.prediction.order_metrics.discount_percent,Number(score(r).toFixed(4)),r.prediction.compliance.review_flag?'Yes':'No',Number(anomaly(r).toFixed(4)),r.prediction.anomaly.review_flag?'Yes':'No',flagged(r)?'Review recommended':'No AI flags',decisions[r.id]||'Pending review',source])])
   }
   return <main className="ps-main ps-monitoring">
     <p className="ps-kicker">OPERATIONAL INTELLIGENCE · DEMONSTRATION</p><h1>Review &amp; Monitoring</h1>
@@ -188,7 +189,7 @@ export function Monitoring(){
         <article className="ps-card"><h2>Review signals by supplier</h2><div className="ps-supplier-signals">{suppliers.filter(s=>filtered.some(r=>r.order.Supplier===s)).map(s=>{const a=filtered.filter(r=>r.order.Supplier===s),n=a.filter(flagged).length;return <div className="ps-signal-row" key={s}><span>{s}</span><b>{n} / {a.length}</b><div className="ps-track"><i style={{width:pct(n,a.length)}}/></div></div>})}</div><p className="ps-guidance-note">AI flags, not confirmed compliance outcomes.</p></article>
       </div>
       <section className="ps-card ps-batch-table-card">
-        <div className="ps-card-heading"><div><h2>Purchase order review queue</h2><p>Select an order to inspect its assessment. Flagged orders are listed first, then by value.</p></div><div className="ps-batch-actions"><button className="ps-secondary" disabled={!filtered.length} onClick={()=>exportRows(filtered,'procuresight-screening-results.csv')}>↓ Export filtered results</button><button className="ps-secondary" disabled={!reviews.length} onClick={()=>exportRows(reviews,'procuresight-review-queue.csv')}>↓ Export flagged orders</button></div></div>
+        <div className="ps-card-heading"><div><h2>Purchase order review queue</h2><p>Select an order to inspect its assessment. Flagged orders are listed first, then by value.</p></div><div className="ps-batch-actions"><button className="ps-secondary" disabled={!filtered.length} onClick={()=>exportRows(filtered,'procuresight-screening-results.xlsx')}>↓ Excel: filtered results</button><button className="ps-secondary" disabled={!reviews.length} onClick={()=>exportRows(reviews,'procuresight-review-queue.xlsx')}>↓ Excel: flagged orders</button></div></div>
         <div className="ps-table-scroll"><table className="ps-session-table ps-batch-table"><thead><tr><th>PO ID</th><th>Supplier</th><th>Category</th><th>Order value</th><th>Compliance risk</th><th>Purchasing pattern</th><th>Assessment</th><th>Review outcome</th></tr></thead><tbody>{filtered.slice(currentPage*12,currentPage*12+12).map(r=><tr key={r.id} className={r.id===selected?'ps-selected-row':''}><td><button className="ps-link" onClick={()=>setSelected(r.id)}>{r.id}</button></td><td>{r.order.Supplier}</td><td>{r.order.Item_Category}</td><td>{money(r.prediction.order_metrics.negotiated_order_value)}</td><td className={r.prediction.compliance.review_flag?'ps-flag':'ps-pass'}>{score(r).toFixed(2)}%</td><td>{r.prediction.anomaly.review_flag?'Unusual':'Not flagged'}</td><td><Status review={flagged(r)}>{flagged(r)?'Review':'No AI flags'}</Status></td><td>{decisions[r.id]||'Pending review'}</td></tr>)}</tbody></table></div>
         {!filtered.length&&<p>No results match these filters.</p>}
         <div className="ps-pagination"><button className="ps-secondary" disabled={currentPage===0} onClick={()=>setPage(currentPage-1)}>Previous</button><small>Page {currentPage+1} of {pageCount} · {filtered.length} results</small><button className="ps-secondary" disabled={currentPage>=pageCount-1} onClick={()=>setPage(currentPage+1)}>Next</button></div>
