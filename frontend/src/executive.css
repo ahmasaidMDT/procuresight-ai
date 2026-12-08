@@ -306,3 +306,6 @@
 @media(max-width:1100px){.ps-financial-kpis,.ps-batch-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){.ps-insights-grid,.ps-batch-charts{grid-template-columns:1fr}.ps-batch-breakdown{flex-wrap:wrap}.ps-batch-ready{align-items:flex-start}}
 @media(max-width:650px){.ps-header{min-height:75px;padding:.7rem;gap:.5rem}.ps button.ps-brand-home{padding:.25rem .4rem;max-width:69%}.ps-brand-artwork{width:clamp(135px,44vw,220px)}.ps-enterprise small{font-size:.56rem}.ps-financial-kpis,.ps-batch-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ps-batch-actions{gap:.4rem}.ps-batch-actions button{font-size:.77rem}.ps-pagination{justify-content:center}.ps-insights-label{white-space:normal}}
+
+.ps label.ps-upload-button{color:#fff;cursor:pointer}
+.ps label.ps-upload-button:has(input:disabled){opacity:.62;cursor:not-allowed}
