@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Overview, suppliers, categories } from './Overview'
+import { Monitoring } from './Monitoring'
 import historical from './dashboard-summary.json'
 import brandLogo from './brand-logo'
 import './executive.css'
@@ -52,11 +53,11 @@ export default function App() {
         key={id}
         aria-pressed={view === id}
         onClick={() => setView(id)}
-      >{label}{id === 'monitoring' ? <small>Planned</small> : null}</button>)}
+      >{label}</button>)}
     </nav>
     <div hidden={view !== 'overview'}><Overview /></div>
     <div hidden={view !== 'screener'}><OrderScreener /></div>
-    <div hidden={view !== 'monitoring'}><ReviewMonitoring /></div>
+    <div hidden={view !== 'monitoring'}><Monitoring /></div>
     <div hidden={view !== 'about'}><About onNavigate={setView} /></div>
     <footer className="ps-footer">ProcureSight-AI · Demonstration environment · AED values are illustrative (the source dataset does not specify currency). AI flags require human review.</footer>
   </div>
@@ -231,30 +232,11 @@ function OrderScreener() {
   </main>
 }
 
-const monitoringCapabilities = [
-  ['upload','Manual CSV / Excel upload','Submit multiple purchase orders for assessment.'],
-  ['erp','ERP integration','Receive new orders from an approved procurement system.'],
-  ['solution','AI batch screening','Screen submitted orders for compliance risk and unusual patterns.'],
-  ['queue','Review queue','Filter and prioritize orders that require attention.'],
-  ['history','Review history','Record investigation outcomes and human decisions.'],
-  ['value','Monitoring dashboard','Track risk indicators, review status and outcomes.'],
-]
-function ReviewMonitoring() {
-  return <main className="ps-main ps-coming-soon">
-    <p className="ps-kicker">FUTURE CAPABILITY</p>
-    <h1>Review &amp; Monitoring</h1>
-    <p className="ps-subtitle">From individual order screening to an operational procurement workspace.</p>
-    <div className="ps-coming-banner"><strong>Coming soon · planned enhancements</strong><p>These six capabilities are planned, not yet operational. Current screening results are session-only.</p></div>
-    <div className="ps-monitoring-grid">{monitoringCapabilities.map(([kind,title,body])=><article className="ps-card ps-monitoring-card" key={kind}><div className="ps-about-icon"><AboutIcon kind={kind}/></div><span className="ps-planned">Planned</span><h2>{title}</h2><p>{body}</p></article>)}</div>
-    <section className="ps-card ps-monitoring-flow"><h2>Planned operational workflow</h2><div className="ps-monitoring-steps">{['Upload / ERP feed','AI batch screening','Review queue','Human decision','Monitoring & audit'].map((s,i)=><div key={s}><span>{String(i+1).padStart(2,'0')}</span><strong>{s}</strong></div>)}</div><p className="ps-guidance-note">Integration, persistent storage and access controls must be implemented before operational use.</p></section>
-  </main>
-}
-
 const aboutCards = [
   ['01', 'Pain Point', 'Manual procurement reviews require teams to sift through purchase orders, check details and identify potential issues.', 'pain'],
   ['02', 'Our Solution', 'AI-assisted screening identifies potential non-compliance and unusual purchasing patterns, supported by historical intelligence.', 'solution'],
   ['03', 'Business Value', 'Help teams prioritize investigations, improve visibility and support consistent, targeted review.', 'value'],
-  ['04', 'Future Potential', 'Expand toward batch uploads, live ERP integration, tracked review decisions and ongoing model evaluation.', 'future'],
+  ['04', 'Future Potential', 'Build on batch screening and session review with native Excel, live ERP integration, secure review history and ongoing model evaluation.', 'future'],
 ]
 function AboutIcon({kind}) {
   const paths = {pain:'M5 3h14v18H5zM8 8h8M8 12h8M8 16h5',solution:'M12 2v4m0 12v4M2 12h4m12 0h4M7 7h10v10H7zM10 10h4v4h-4z',value:'M4 19V5m0 14h16M8 15l4-4 3 2 5-7m-5 0h5v5',future:'M4 18l5-5 4 3 7-9m-5 0h5v5',upload:'M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5',erp:'M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01',queue:'M4 5h16M4 12h16M4 19h16M8 3v4m5 3v4m3 3v4',history:'M4 12a8 8 0 1 0 2-5M4 4v5h5m3-2v5l4 2',document:'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7',predict:'M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6zM12 8v5m0 3h.01',detect:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8',people:'M8 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6m8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6M2 20v-3a6 6 0 0 1 12 0v3m1-6a5 5 0 0 1 7 4v2'}
@@ -283,6 +265,6 @@ function About({onNavigate}) {
       </div>
       <p className="ps-guidance-note">AI supports review prioritization; it does not automatically approve or reject orders.</p>
     </section>
-    <section className="ps-card ps-roadmap"><h2>Development roadmap</h2><div className="ps-about-grid ps-roadmap-grid"><article><Status flagged={false}>Available today</Status><h3>Historical intelligence</h3><p>Explore recorded compliance trends by supplier, category and year.</p></article><article><Status flagged={false}>Available today</Status><h3>AI risk screening</h3><p>Screen a single order, with immediate risk indicators and session results.</p></article><article><span className="ps-planned">Planned</span><h3>Review &amp; monitoring</h3><p>Batch upload, live ERP integration, saved review history and improved validation.</p></article></div><p className="ps-guidance-note">Proposed business benefits have not yet been measured in an operational pilot. Demonstration only; no official Etisalat deployment implied.</p></section>
+    <section className="ps-card ps-roadmap"><h2>Development roadmap</h2><div className="ps-about-grid ps-roadmap-grid"><article><Status flagged={false}>Available today</Status><h3>Historical intelligence</h3><p>Explore historical compliance, cost intelligence and automated executive insights by supplier, category and year.</p></article><article><Status flagged={false}>Available today</Status><h3>AI risk screening</h3><p>Screen a single order, with immediate risk indicators and session results.</p></article><article><Status flagged={false}>Available today · demo</Status><h3>Review &amp; monitoring</h3><p>Batch CSV screening and session reviews are available. Native Excel, ERP and persistent history are planned.</p></article></div><p className="ps-guidance-note">Proposed business benefits have not yet been measured in an operational pilot. Demonstration only; no official Etisalat deployment implied.</p></section>
   </main>
 }
