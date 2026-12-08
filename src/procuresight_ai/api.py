@@ -75,3 +75,40 @@ def predict(order: PurchaseOrder):
             "review_threshold": float(anomaly_settings["threshold"]),
         },
     }
+
+class BatchOrder(PurchaseOrder):
+    PO_ID: str = Field(min_length=1, max_length=100)
+
+
+class BatchRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    orders: list[BatchOrder] = Field(min_length=1, max_length=500)
+
+
+@app.post("/predict/batch")
+def predict_batch(batch: BatchRequest):
+    # Use the identical frozen models and features as single-order screening.
+    ids = [order.PO_ID for order in batch.orders]
+    if len(set(ids)) != len(ids):
+        raise HTTPException(status_code=422, detail="Duplicate PO_ID values.")
+    rows = pd.DataFrame([order.model_dump(exclude={"PO_ID"}) for order in batch.orders])
+    values = rows["Quantity"] * rows["Negotiated_Price"]
+    discounts = 100 * ((rows["Unit_Price"] - rows["Negotiated_Price"]) / rows["Unit_Price"])
+    if not np.isfinite(values).all() or not np.isfinite(discounts).all():
+        raise HTTPException(status_code=422, detail="Derived order values must be finite.")
+    inputs = rows.assign(Negotiated_Order_Value=values, Discount_Percent=discounts)
+    risk = compliance.predict(rows)
+    anomaly_scores = -anomaly.score_samples(inputs[anomaly_settings["features"]])
+    return {"results": [
+        {
+            "PO_ID": po_id,
+            "order_value": float(values.iloc[i]),
+            "discount_percent": float(discounts.iloc[i]),
+            "risk_score": float(risk.iloc[i]["Compliance_Risk_Score"]),
+            "compliance_flag": bool(risk.iloc[i]["Review_Flag"]),
+            "anomaly_score": float(anomaly_scores[i]),
+            "anomaly_flag": bool(anomaly_scores[i] >= anomaly_settings["threshold"]),
+        }
+        for i, po_id in enumerate(ids)
+    ], "compliance_threshold": float(compliance.threshold),
+        "anomaly_threshold": float(anomaly_settings["threshold"])}
