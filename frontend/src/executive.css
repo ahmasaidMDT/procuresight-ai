@@ -241,3 +241,68 @@
 .ps-monitoring-steps strong{font-size:.88rem;margin-top:.35rem}
 @media(max-width:1000px){.ps-monitoring-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ps-monitoring-steps{grid-template-columns:repeat(3,minmax(0,1fr))}.ps-monitoring-steps>div::after{display:none}}
 @media(max-width:650px){.ps-header{flex-wrap:nowrap;min-height:76px}.ps button.ps-brand-home{padding:.65rem}.ps-brand-artwork{width:min(100%,240px)}.ps-enterprise{min-width:80px;padding:.6rem}.ps-etisalat-logo{width:78px}.ps-flow-split,.ps-monitoring-grid,.ps-monitoring-steps{grid-template-columns:1fr}.ps-flow-ai>h3{font-size:.95rem}.ps-monitoring-steps>div:not(:last-child)::after{display:none}}
+
+/* Phase 2 — red corporate banner, operational workspace and business insights */
+.ps-header{background:linear-gradient(115deg,#C8101B,#DA121A);color:#fff;justify-content:space-between;align-items:center;min-height:108px;padding:.8rem clamp(1rem,2vw,1.8rem);gap:1rem;border:0}
+.ps button.ps-brand-home{flex:0 1 auto;align-self:center;background:white;border-radius:7px;padding:.42rem .65rem;min-width:0}
+.ps button.ps-brand-home:hover:not(:disabled){background:#fff5f5;box-shadow:0 0 0 2px #ffffff77}
+.ps-brand-artwork{width:clamp(210px,21vw,310px);aspect-ratio:984/272;display:block}
+.ps-enterprise{background:transparent;min-width:0;padding:0;align-self:center}
+.ps-executive-insights,.ps-financial{margin:1.2rem 0}
+.ps-insights-label{font-size:.72rem;color:var(--muted);font-weight:700;white-space:nowrap}
+.ps-insights-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+.ps-insights-grid article{border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:9px;padding:1rem;background:#f8fafc}
+.ps-insights-grid .ps-insight-risk{border-left-color:var(--accent);background:#fffafa}
+.ps-insights-grid .ps-insight-good{border-left-color:var(--green);background:#f7fcf9}
+.ps-insight-symbol{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;padding:0 .3rem;border-radius:50%;background:#e4edf5;font-size:.85rem;font-weight:800}
+.ps-insight-risk .ps-insight-symbol{background:#fdecee;color:var(--accent)}
+.ps-insight-good .ps-insight-symbol{background:#e7f4ec;color:var(--green)}
+.ps-insights-grid h3{font-size:1rem;margin:.6rem 0}
+.ps-insights-grid p{font-size:.88rem;line-height:1.5;margin:.2rem 0}
+.ps-financial-kpis,.ps-batch-kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.ps-financial-kpis .ps-card,.ps-batch-kpis .ps-card{min-width:0;overflow-wrap:anywhere}
+.ps-financial-kpis .ps-card>strong,.ps-batch-kpis .ps-card>strong{font-size:clamp(1.25rem,1.9vw,2rem);margin:.4rem 0}
+.ps-financial-kpis small,.ps-batch-kpis small{font-size:.78rem;color:var(--muted)}
+.ps-kpi-risk{border-top-color:var(--accent)!important}
+.ps-kpi-risk>strong{color:var(--accent)}
+.ps-kpi-good{border-top-color:var(--green)!important}
+.ps-kpi-good>strong{color:var(--green)}
+.ps-kpi-value{border-top-color:var(--navy)!important}
+.ps-financial-row,.ps-signal-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem 1rem;align-items:center;margin:.85rem 0;font-size:.88rem}
+.ps-financial-row .ps-track,.ps-signal-row .ps-track{grid-column:1/-1}
+.ps-financial-row .ps-track i{background:var(--navy)}
+.ps-batch-upload{margin:1.2rem 0}
+.ps-batch-upload h2{font-size:1.25rem;margin:.1rem 0}
+.ps-batch-upload>div>p{margin:.5rem 0;line-height:1.5}
+.ps-batch-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;margin:.9rem 0}
+.ps-upload-button{display:inline-flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid var(--navy);background:var(--navy);color:white;border-radius:7px;font-weight:700;font-size:.85rem;cursor:pointer;padding:.65rem 1rem}
+.ps-upload-button input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.ps-upload-button:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+.ps-batch-upload>small{font-size:.76rem;color:var(--muted);overflow-wrap:anywhere}
+.ps-batch-ready{margin-top:1rem;padding:1rem;background:#f1f7f3;border:1px solid #c8e5d2;border-radius:9px;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.ps-batch-ready b,.ps-batch-ready span{display:block;overflow-wrap:anywhere}
+.ps-batch-ready span{color:var(--muted);font-size:.8rem;margin-top:.35rem}
+.ps-batch-error{white-space:pre-line;overflow-wrap:anywhere}
+.ps-batch-filters{flex-wrap:wrap}
+.ps-batch-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}
+.ps-batch-breakdown{display:flex;align-items:center;gap:1.2rem}
+.ps-batch-breakdown .ps-donut{flex:0 0 auto;width:clamp(125px,13vw,185px)}
+.ps-batch-breakdown>div:last-child{flex:1}
+.ps-batch-breakdown p{margin:.7rem 0}
+.ps-batch-breakdown .ps-donut-center strong{color:var(--accent)}
+.ps-batch-table-card,.ps-batch-detail{margin:1rem 0}
+.ps-batch-table{min-width:880px}
+.ps-batch-table th{white-space:nowrap}
+.ps-batch-table tr.ps-selected-row{background:#f0f5fa}
+.ps button.ps-link{padding:.25rem 0;background:none;color:var(--navy);text-decoration:underline;font-size:inherit;border:0;box-shadow:none}
+.ps-pagination{display:flex;align-items:center;justify-content:flex-end;gap:.75rem;margin-top:.85rem}
+.ps-pagination small{color:var(--muted)}
+.ps-batch-detail .ps-insight-grid article{border:1px solid var(--line);border-radius:8px;padding:1rem}
+.ps-batch-detail .ps-insight-grid h3{font-size:.9rem}
+.ps-batch-detail .ps-insight-grid strong{font-size:1.35rem}
+.ps-batch-detail .ps-insight-grid small{font-size:.76rem;color:var(--muted)}
+.ps-batch-detail>label{display:block;max-width:340px;font-size:.85rem;font-weight:700;margin-top:1rem}
+.ps-monitoring .ps-roadmap .ps-card{border-top:3px solid var(--navy)}
+@media(max-width:1100px){.ps-financial-kpis,.ps-batch-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.ps-insights-grid,.ps-batch-charts{grid-template-columns:1fr}.ps-batch-breakdown{flex-wrap:wrap}.ps-batch-ready{align-items:flex-start}}
+@media(max-width:650px){.ps-header{min-height:75px;padding:.7rem;gap:.5rem}.ps button.ps-brand-home{padding:.25rem .4rem;max-width:69%}.ps-brand-artwork{width:clamp(135px,44vw,220px)}.ps-enterprise small{font-size:.56rem}.ps-financial-kpis,.ps-batch-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ps-batch-actions{gap:.4rem}.ps-batch-actions button{font-size:.77rem}.ps-pagination{justify-content:center}.ps-insights-label{white-space:normal}}
